@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>はぐくみ。業務システム 操作マニュアル</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; background: #f5f5f5; color: #1a1a1a; font-size: 15px; line-height: 1.6; }
+  .container { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+  /* ナビ */
+  .nav { background: white; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; border: 0.5px solid #e0e0e0; position: sticky; top: 12px; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .nav-title { font-size: 12px; color: #888; margin-bottom: 8px; font-weight: 500; }
+  .nav-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-item { font-size: 12px; padding: 4px 10px; border-radius: 20px; cursor: pointer; border: 0.5px solid #e0e0e0; background: #fafafa; color: #444; text-decoration: none; }
+  .nav-item:hover { background: #f0f0f0; }
+  .nav-item.green { border-color: #2e7d32; color: #2e7d32; }
+  .nav-item.purple { border-color: #6a1b9a; color: #6a1b9a; }
+
+  /* ヘッダー */
+  .main-header { background: #2e7d32; color: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .main-header h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .main-header p { font-size: 13px; opacity: 0.85; }
+
+  /* セクションヘッダー */
+  .section { margin-bottom: 2rem; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; padding-top: 0.5rem; }
+  .section-num { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: white; flex-shrink: 0; }
+  .num-green { background: #2e7d32; }
+  .num-purple { background: #6a1b9a; }
+  .section-title { font-size: 18px; font-weight: 600; }
+
+  /* カード */
+  .card { background: white; border: 0.5px solid #e0e0e0; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+
+  /* フロー */
+  .flow-step { display: flex; align-items: flex-start; gap: 12px; }
+  .flow-line { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .flow-dot-green { width: 32px; height: 32px; background: #e8f5e9; border: 2px solid #2e7d32; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #1b5e20; }
+  .flow-dot-purple { width: 32px; height: 32px; background: #f3e5f5; border: 2px solid #6a1b9a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #4a148c; }
+  .flow-connector-green { width: 2px; background: #c8e6c9; flex: 1; min-height: 20px; margin: 2px 0; }
+  .flow-connector-purple { width: 2px; background: #ce93d8; flex: 1; min-height: 20px; margin: 2px 0; }
+  .flow-content { flex: 1; padding-bottom: 16px; }
+  .flow-label { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .flow-desc { font-size: 13px; color: #555; line-height: 1.5; }
+
+  /* スクリーンモック */
+  .screen-mock { background: #f5f5f5; border: 0.5px solid #e0e0e0; border-radius: 8px; overflow: hidden; margin-top: 8px; }
+  .screen-header-green { background: #2e7d32; color: white; padding: 8px 12px; font-size: 12px; font-weight: 500; }
+  .screen-header-purple { background: #6a1b9a; color: white; padding: 8px 12px; font-size: 12px; font-weight: 500; }
+  .screen-header-sub { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+  .screen-body { padding: 10px 12px; }
+  .screen-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: white; border-radius: 8px; margin-bottom: 6px; font-size: 13px; }
+  .badge-none { font-size: 12px; color: #999; }
+  .badge-input { font-size: 11px; padding: 2px 8px; border-radius: 20px; background: #e8f5e9; color: #1b5e20; }
+
+  /* メニュー */
+  .menu-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: white; border-radius: 8px; margin-bottom: 6px; border: 0.5px solid #e0e0e0; }
+  .menu-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .menu-title { font-size: 14px; font-weight: 500; }
+  .menu-sub { font-size: 12px; color: #888; }
+
+  /* ヒント */
+  .tip-green { background: #e8f5e9; border: 0.5px solid #a5d6a7; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #1b5e20; margin-top: 8px; }
+  .tip-purple { background: #f3e5f5; border: 0.5px solid #ce93d8; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #4a148c; margin-top: 8px; }
+  .warn { background: #fff8e1; border: 0.5px solid #fdd835; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #795548; margin-top: 8px; }
+
+  /* シフトバッジ */
+  .shift-badge { display: inline-flex; align-items: center; justify-content: center; padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+  .badge-hayaban { background: #fff8e1; color: #795548; border: 0.5px solid #fdd835; }
+  .badge-nikkin { background: #e3f2fd; color: #0d47a1; border: 0.5px solid #90caf9; }
+  .badge-osaban { background: #fce4ec; color: #880e4f; border: 0.5px solid #f48fb1; }
+  .badge-yakin { background: #ede7f6; color: #4a148c; border: 0.5px solid #ce93d8; }
+
+  /* 概要グリッド */
+  .overview { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+  .overview-card { background: #fafafa; border-radius: 8px; padding: 10px 12px; border: 0.5px solid #e0e0e0; }
+  .overview-shift { font-size: 12px; font-weight: 600; color: #666; margin-bottom: 6px; }
+  .overview-tag { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 20px; margin: 2px 2px 2px 0; }
+
+  /* 項目行 */
+  .item-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid #f0f0f0; }
+  .item-row:last-child { border-bottom: none; }
+  .item-icon { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+  .item-name { font-size: 13px; font-weight: 600; }
+  .item-detail { font-size: 12px; color: #666; margin-top: 2px; line-height: 1.5; }
+
+  /* シフトヘッダー */
+  .shift-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+
+  /* 人物ボタン */
+  .person-btn { background: white; border: 1.5px solid #6a1b9a; border-radius: 8px; padding: 8px 16px; font-size: 13px; color: #6a1b9a; display: inline-block; font-weight: 500; }
+  .person-btn-gray { background: white; border: 0.5px solid #e0e0e0; border-radius: 8px; padding: 6px 12px; font-size: 12px; color: #333; display: inline-block; margin: 2px; }
+  .unselected { border: 1.5px solid #f59e0b; color: #b45309; background: #fffbeb; border-radius: 8px; padding: 4px 10px; font-size: 12px; display: inline-block; margin-bottom: 4px; }
+  .btn-mock { display: inline-flex; align-items: center; justify-content: center; background: #2e7d32; color: white; border-radius: 8px; padding: 8px 20px; font-size: 13px; margin-top: 8px; font-weight: 500; }
+
+  /* 比較 */
+  .compare { display: flex; gap: 8px; flex-wrap: wrap; }
+  .compare-card { flex: 1; min-width: 140px; border-radius: 8px; padding: 10px 12px; text-align: center; }
+
+  /* 報連相 */
+  .alert { background: #fff3e0; border: 0.5px solid #ffb74d; border-radius: 12px; padding: 1rem 1.25rem; margin-top: 1.5rem; display: flex; align-items: flex-start; gap: 12px; }
+  .alert-icon { font-size: 24px; flex-shrink: 0; }
+  .alert-title { font-size: 15px; font-weight: 600; color: #e65100; margin-bottom: 4px; }
+  .alert-body { font-size: 13px; color: #555; line-height: 1.6; }
+
+  /* 区切り */
+  .divider { height: 1px; background: #e0e0e0; margin: 2rem 0; }
+
+  /* セクションラベル */
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.5px; color: #999; text-transform: uppercase; margin-bottom: 6px; }
+
+  @media (max-width: 480px) {
+    .overview { grid-template-columns: 1fr; }
+    .compare { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ナビ -->
+  <nav class="nav">
+    <div class="nav-title">もくじ</div>
+    <div class="nav-items">
+      <a class="nav-item green" href="#sec1">1. アクセス</a>
+      <a class="nav-item green" href="#sec2">2. メインメニュー</a>
+      <a class="nav-item green" href="#sec3">3. 業務日誌の手順</a>
+      <a class="nav-item green" href="#sec4">4. シフト職員登録</a>
+      <a class="nav-item green" href="#sec5">5. 業務日誌の項目</a>
+      <a class="nav-item green" href="#sec6">6. 業務日誌シフト別</a>
+      <a class="nav-item purple" href="#sec7">7. 個別支援記録</a>
+      <a class="nav-item purple" href="#sec8">8. 個別支援シフト別</a>
+    </div>
+  </nav>
+
+  <!-- メインヘッダー -->
+  <div class="main-header">
+    <h1>📋 はぐくみ。業務システム 操作マニュアル</h1>
+    <p>新しいスタッフ向け｜合同会社mam's hug</p>
+  </div>
+
+  <!-- ===== SECTION 1 ===== -->
+  <div class="section" id="sec1">
+    <div class="section-header">
+      <div class="section-num num-green">1</div>
+      <div class="section-title">システムへのアクセス</div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px; color:#666; margin-bottom:8px;">ブラウザのアドレスバーに以下のURLを入力します</div>
+      <div style="background:#f5f5f5; border-radius:8px; padding:8px 12px; font-size:14px; font-weight:600; letter-spacing:0.3px;">🌐 gh-system.vercel.app</div>
+      <div class="tip-green" style="margin-top:10px;">📱 スマートフォンのブラウザからも使えます</div>
+    </div>
+    <div class="card">
+      <div style="font-size:14px; font-weight:600; margin-bottom:8px;">施設を選ぶ</div>
+      <div style="font-size:13px; color:#666; margin-bottom:10px;">アクセスすると施設選択画面が表示されます。担当の施設を選んでください。</div>
+      <div class="screen-mock">
+        <div class="screen-header-green">グループホーム業務システム｜合同会社mam's hug</div>
+        <div class="screen-body">
+          <div style="font-size:12px; color:#666; margin-bottom:8px;">施設を選んでください</div>
+          <div class="menu-item"><div class="menu-icon" style="background:#e8f5e9;">🏠</div><div><div class="menu-title">はぐくみ。</div></div></div>
+          <div class="menu-item"><div class="menu-icon" style="background:#e8f5e9;">🏠</div><div><div class="menu-title">はぐくみ。2号館</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECTION 2 ===== -->
+  <div class="section" id="sec2">
+    <div class="section-header">
+      <div class="section-num num-green">2</div>
+      <div class="section-title">メインメニューの使い方</div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px; color:#666; margin-bottom:10px;">施設を選ぶと、以下の4つのメニューが表示されます</div>
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#e8f5e9;">📋</div>
+        <div><div class="menu-title">業務日誌</div><div class="menu-sub">その日の業務を記録する ← <strong style="color:#2e7d32;">毎日ここから始めます</strong></div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#e3f2fd;">👤</div>
+        <div><div class="menu-title">個別支援記録</div><div class="menu-sub">利用者ごとの記録を入力する</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#f3e5f5;">📖</div>
+        <div><div class="menu-title">記録を確認する</div><div class="menu-sub">過去の記録を見る・引き継ぎ</div></div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#fff8e1;">🔒</div>
+        <div><div class="menu-title">管理者メニュー</div><div class="menu-sub">職員の登録・編集・無効化</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECTION 3 ===== -->
+  <div class="section" id="sec3">
+    <div class="section-header">
+      <div class="section-num num-green">3</div>
+      <div class="section-title">業務日誌の入力手順</div>
+    </div>
+    <div class="card">
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-green">1</div><div class="flow-connector-green"></div></div>
+        <div class="flow-content">
+          <div class="flow-label">「業務日誌」をタップ</div>
+          <div class="flow-desc">メインメニューから選択します。今日の日付が自動で表示されます。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-green">2</div><div class="flow-connector-green"></div></div>
+        <div class="flow-content">
+          <div class="flow-label">日付を確認する</div>
+          <div class="flow-desc">「前日」「翌日」ボタンで切り替えられます。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-green">3</div><div class="flow-connector-green"></div></div>
+        <div class="flow-content">
+          <div class="flow-label">シフト職員を登録する</div>
+          <div class="flow-desc">「シフト職員」欄の右にある <span class="badge-input">入力</span> ボタンをタップして担当職員を選びます。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-green">4</div><div class="flow-connector-green"></div></div>
+        <div class="flow-content">
+          <div class="flow-label">各項目を入力する</div>
+          <div class="flow-desc">食事の献立・清掃記録・入浴準備・お薬カレンダー確認・巡回記録・引き継ぎ事項を入力します。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-green">5</div></div>
+        <div class="flow-content">
+          <div class="flow-label">保存して完了</div>
+          <div class="flow-desc">「保存して戻る」ボタンをタップすると記録が保存されます。</div>
+          <div class="btn-mock">保存して戻る</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECTION 4 ===== -->
+  <div class="section" id="sec4">
+    <div class="section-header">
+      <div class="section-num num-green">4</div>
+      <div class="section-title">シフト職員の登録</div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px; color:#666; margin-bottom:10px;">シフトは「早番・日勤・遅番・夜勤（1人目）・夜勤（2人目）」の5種類あります。それぞれ1名を選択します。</div>
+      <div style="background:#f5f5f5; border-radius:8px; padding:10px 12px; margin-bottom:10px;">
+        <div style="font-size:13px; font-weight:600; margin-bottom:6px;">早番の例</div>
+        <div class="unselected">未選択</div>
+        <div style="margin-top:4px;">
+          <span class="person-btn-gray">下川原孝輔</span>
+          <span class="person-btn-gray">末永畝摘子</span>
+          <span class="person-btn-gray">髙村文太</span>
+        </div>
+        <div style="font-size:12px; color:#888; margin-top:6px;">↑ 名前をタップすると選択されます</div>
+      </div>
+      <div class="warn">⚠️ 「未選択」のまま保存しないよう注意してください。必ず担当者の名前をタップしてから「保存して戻る」を押します。</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECTION 5 ===== -->
+  <div class="section" id="sec5">
+    <div class="section-header">
+      <div class="section-num num-green">5</div>
+      <div class="section-title">業務日誌の項目一覧</div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px; color:#666; margin-bottom:10px;">業務日誌画面には以下の項目があります。それぞれタップして内容を入力します。</div>
+      <div class="screen-mock">
+        <div class="screen-header-green">業務日誌の項目一覧</div>
+        <div class="screen-body">
+          <div style="font-size:12px; color:#666; margin-bottom:6px; font-weight:600;">食事の献立</div>
+          <div class="screen-row"><span>朝食</span><span class="badge-none">未入力</span></div>
+          <div class="screen-row"><span>昼食</span><span class="badge-none">未入力</span></div>
+          <div class="screen-row"><span>夕食</span><span class="badge-none">未入力</span></div>
+          <div style="font-size:12px; color:#666; margin:8px 0 6px; font-weight:600;">その他の記録</div>
+          <div class="screen-row"><span>清掃記録</span><span class="badge-none">未入力</span></div>
+          <div class="screen-row"><span>入浴準備</span><span class="badge-none">未入力</span></div>
+          <div class="screen-row"><span>お薬カレンダー確認</span><span class="badge-none">未入力</span></div>
+          <div style="font-size:12px; color:#666; margin:8px 0 6px; font-weight:600;">巡回記録</div>
+          <div class="screen-row"><span>22時</span><span class="badge-none">未入力</span></div>
+          <div class="screen-row"><span>2時</span><span class="badge-none">未入力</span></div>
+          <div class="screen-row"><span>5時</span><span class="badge-none">未入力</span></div>
+          <div style="font-size:12px; color:#666; margin:8px 0 6px; font-weight:600;">引き継ぎ</div>
+          <div class="screen-row"><span>引き継ぎ事項</span><span class="badge-none">未入力</span></div>
+        </div>
+      </div>
+      <div class="tip-green" style="margin-top:10px;">💡 「未入力」の項目は入力漏れです。勤務終了前に全項目を確認しましょう。</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECTION 6 ===== -->
+  <div class="section" id="sec6">
+    <div class="section-header">
+      <div class="section-num num-green">6</div>
+      <div class="section-title">業務日誌｜シフト別 入力項目</div>
+    </div>
+
+    <div class="overview">
+      <div class="overview-card">
+        <div class="overview-shift">🌅 早番</div>
+        <span class="overview-tag badge-hayaban">食事（朝・昼）</span>
+        <span class="overview-tag badge-hayaban">清掃記録</span>
+        <span class="overview-tag badge-hayaban">引き継ぎ事項</span>
+      </div>
+      <div class="overview-card">
+        <div class="overview-shift">☀️ 日勤</div>
+        <span class="overview-tag badge-nikkin">清掃記録</span>
+        <span class="overview-tag badge-nikkin">お薬カレンダー確認</span>
+        <span class="overview-tag badge-nikkin">引き継ぎ事項</span>
+      </div>
+      <div class="overview-card">
+        <div class="overview-shift">🌇 遅番</div>
+        <span class="overview-tag badge-osaban">食事（夕食）</span>
+        <span class="overview-tag badge-osaban">入浴準備</span>
+        <span class="overview-tag badge-osaban">お薬カレンダー確認</span>
+        <span class="overview-tag badge-osaban">引き継ぎ事項</span>
+      </div>
+      <div class="overview-card">
+        <div class="overview-shift">🌙 夜勤</div>
+        <span class="overview-tag badge-yakin">巡回記録</span>
+        <span class="overview-tag badge-yakin">引き継ぎ事項</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="shift-header"><span style="font-size:18px;">🌅</span><span class="shift-badge badge-hayaban">早番</span></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">🍱</div><div><div class="item-name">食事の献立</div><div class="item-detail">朝食・昼食の献立を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">🧹</div><div><div class="item-name">清掃記録</div><div class="item-detail">清掃内容を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">📝</div><div><div class="item-name">引き継ぎ事項</div><div class="item-detail">次のシフトへの引き継ぎ内容を入力</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="shift-header"><span style="font-size:18px;">☀️</span><span class="shift-badge badge-nikkin">日勤</span></div>
+      <div class="item-row"><div class="item-icon" style="background:#e3f2fd;">🧹</div><div><div class="item-name">清掃記録</div><div class="item-detail">清掃内容を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#e3f2fd;">💊</div><div><div class="item-name">お薬カレンダー確認</div><div class="item-detail">お薬カレンダーの確認内容を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#e3f2fd;">📝</div><div><div class="item-name">引き継ぎ事項</div><div class="item-detail">次のシフトへの引き継ぎ内容を入力</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="shift-header"><span style="font-size:18px;">🌇</span><span class="shift-badge badge-osaban">遅番</span></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">🍱</div><div><div class="item-name">食事の献立</div><div class="item-detail">夕食の献立を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">🛁</div><div><div class="item-name">入浴準備</div><div class="item-detail">入浴準備の内容を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">💊</div><div><div class="item-name">お薬カレンダー確認</div><div class="item-detail">お薬カレンダーの確認内容を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">📝</div><div><div class="item-name">引き継ぎ事項</div><div class="item-detail">次のシフトへの引き継ぎ内容を入力</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="shift-header"><span style="font-size:18px;">🌙</span><span class="shift-badge badge-yakin">夜勤</span></div>
+      <div class="item-row"><div class="item-icon" style="background:#ede7f6;">🚶</div><div><div class="item-name">巡回記録</div><div class="item-detail">22時・2時・5時の巡回内容を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#ede7f6;">📝</div><div><div class="item-name">引き継ぎ事項</div><div class="item-detail">次のシフトへの引き継ぎ内容を入力</div></div></div>
+      <div class="tip-green">💡 夜勤は項目が少なめです。巡回のたびに忘れず入力しましょう。</div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-icon">📣</div>
+      <div>
+        <div class="alert-title">報連相シートを忘れずに！</div>
+        <div class="alert-body">報連相シートは別のシステムで入力します。業務日誌・個別支援記録の入力が終わったら、必ず報連相シートへの入力も行ってください。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECTION 7 ===== -->
+  <div class="section" id="sec7">
+    <div class="section-header">
+      <div class="section-num num-purple">7</div>
+      <div class="section-title">個別支援記録</div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px; color:#666; line-height:1.7; margin-bottom:10px;">業務日誌が「その日のホーム全体の記録」であるのに対して、個別支援記録は<strong>利用者お一人おひとりの記録</strong>です。</div>
+      <div class="compare">
+        <div class="compare-card" style="background:#f5f5f5;">
+          <div style="font-size:22px; margin-bottom:4px;">📋</div>
+          <div style="font-size:13px; font-weight:600;">業務日誌</div>
+          <div style="font-size:11px; color:#888; margin-top:2px;">ホーム全体の記録</div>
+        </div>
+        <div class="compare-card" style="background:#f3e5f5; border:0.5px solid #ce93d8;">
+          <div style="font-size:22px; margin-bottom:4px;">👤</div>
+          <div style="font-size:13px; font-weight:600; color:#4a148c;">個別支援記録</div>
+          <div style="font-size:11px; color:#6a1b9a; margin-top:2px;">利用者ごとの記録</div>
+        </div>
+      </div>
+      <div style="font-size:12px; color:#888; margin-top:10px; text-align:center;">両方の記録を毎日入力します</div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px; font-weight:600; margin-bottom:12px;">入力手順</div>
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-purple">1</div><div class="flow-connector-purple"></div></div>
+        <div class="flow-content">
+          <div class="flow-label">「個別支援記録」をタップ</div>
+          <div class="flow-desc">紫色のヘッダーが表示されます。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-purple">2</div><div class="flow-connector-purple"></div></div>
+        <div class="flow-content">
+          <div class="flow-label">記録する利用者を選ぶ</div>
+          <div class="flow-desc">利用者の名前ボタンが一覧で表示されます。該当する方の名前をタップします。</div>
+          <div class="screen-mock">
+            <div class="screen-header-purple">個別支援記録｜はぐくみ。<div class="screen-header-sub">利用者を選んでください</div></div>
+            <div class="screen-body">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <div class="person-btn" style="text-align:center;">中川海聖</div>
+                <div class="person-btn" style="text-align:center;">太田智英</div>
+                <div class="person-btn" style="text-align:center;">小國美彦</div>
+                <div class="person-btn" style="text-align:center;">小袖保浩</div>
+                <div class="person-btn" style="text-align:center;">横川信夫</div>
+                <div class="person-btn" style="text-align:center;">田代誠悟</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-purple">3</div><div class="flow-connector-purple"></div></div>
+        <div class="flow-content">
+          <div class="flow-label">日付を確認する</div>
+          <div class="flow-desc">「前日」「翌日」ボタンで切り替えられます。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-purple">4</div><div class="flow-connector-purple"></div></div>
+        <div class="flow-content">
+          <div class="flow-label">各項目を入力する</div>
+          <div class="flow-desc">「未入力」の項目をタップして内容を入力します。</div>
+          <div class="screen-mock" style="margin-top:8px;">
+            <div class="screen-header-purple">中川海聖｜個別支援記録</div>
+            <div class="screen-body">
+              <div class="screen-row"><span>利用者予定</span><span class="badge-none">未入力</span></div>
+              <div class="screen-row"><span>服薬支援</span><span class="badge-none">未入力</span></div>
+              <div class="screen-row"><span>食事提供記録</span><span class="badge-none">未入力</span></div>
+              <div class="screen-row"><span>入浴・洗濯・掃除支援</span><span class="badge-none">未入力</span></div>
+              <div class="screen-row"><span>外出記録</span><span class="badge-none">未入力</span></div>
+              <div class="screen-row"><span>体調記録</span><span class="badge-none">未入力</span></div>
+              <div class="screen-row"><span>利用者の様子</span><span class="badge-none">未入力</span></div>
+              <div class="screen-row"><span>受診帯同記録</span><span class="badge-none">未入力</span></div>
+              <div class="screen-row"><span>金銭支援記録</span><span class="badge-none">未入力</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-line"><div class="flow-dot-purple">5</div></div>
+        <div class="flow-content">
+          <div class="flow-label">全利用者分を繰り返す</div>
+          <div class="flow-desc">「利用者選択に戻る」ボタンで一覧に戻り、次の利用者を選んで入力します。</div>
+          <div class="tip-purple">✅ 担当シフト内に関わった利用者全員の記録を入力しましょう</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SECTION 8 ===== -->
+  <div class="section" id="sec8">
+    <div class="section-header">
+      <div class="section-num num-purple">8</div>
+      <div class="section-title">個別支援記録｜シフト別 入力項目</div>
+    </div>
+
+    <div class="overview">
+      <div class="overview-card">
+        <div class="overview-shift">🌅 早番</div>
+        <span class="overview-tag badge-hayaban">利用者予定</span>
+        <span class="overview-tag badge-hayaban">服薬（朝・昼）</span>
+        <span class="overview-tag badge-hayaban">食事（朝・昼）</span>
+        <span class="overview-tag badge-hayaban">外出記録</span>
+        <span class="overview-tag badge-hayaban">入浴・洗濯・掃除</span>
+        <span class="overview-tag badge-hayaban">体調（朝）</span>
+        <span class="overview-tag badge-hayaban">利用者の様子</span>
+        <span class="overview-tag badge-hayaban">受診帯同</span>
+        <span class="overview-tag badge-hayaban">金銭支援</span>
+      </div>
+      <div class="overview-card">
+        <div class="overview-shift">☀️ 日勤</div>
+        <span class="overview-tag badge-nikkin">体調記録</span>
+        <span class="overview-tag badge-nikkin">利用者の様子</span>
+        <span class="overview-tag badge-nikkin">受診帯同</span>
+        <span class="overview-tag badge-nikkin">金銭支援</span>
+      </div>
+      <div class="overview-card">
+        <div class="overview-shift">🌇 遅番</div>
+        <span class="overview-tag badge-osaban">服薬（夕・寝る前）</span>
+        <span class="overview-tag badge-osaban">食事（夕食）</span>
+        <span class="overview-tag badge-osaban">入浴・洗濯・掃除</span>
+        <span class="overview-tag badge-osaban">体調記録</span>
+        <span class="overview-tag badge-osaban">利用者の様子</span>
+        <span class="overview-tag badge-osaban">金銭支援</span>
+      </div>
+      <div class="overview-card">
+        <div class="overview-shift">🌙 夜勤</div>
+        <span class="overview-tag badge-yakin">服薬（寝る前）</span>
+        <span class="overview-tag badge-yakin">体調記録</span>
+        <span class="overview-tag badge-yakin">利用者の様子</span>
+      </div>
+    </div>
+
+    <!-- 早番 -->
+    <div class="card">
+      <div class="shift-header"><span style="font-size:18px;">🌅</span><span class="shift-badge badge-hayaban">早番</span></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">📅</div><div><div class="item-name">利用者予定</div><div class="item-detail">その日の予定を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">💊</div><div><div class="item-name">服薬支援</div><div class="item-detail">朝・昼の服薬を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">🍱</div><div><div class="item-name">食事提供記録</div><div class="item-detail">朝食・昼食を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">🚶</div><div><div class="item-name">外出記録</div><div class="item-detail">外出の有り・無しを入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">🛁</div><div><div class="item-name">入浴・洗濯・掃除支援</div><div class="item-detail">居室掃除の支援内容を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">🌡️</div><div><div class="item-name">体調記録</div><div class="item-detail">朝の体調を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">📝</div><div><div class="item-name">利用者の様子</div><div class="item-detail">利用者の様子を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">🏥</div><div><div class="item-name">受診帯同記録</div><div class="item-detail">支援の有り・無しを入力。支援ありの時は詳細も入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fff8e1;">💴</div><div><div class="item-name">金銭支援記録</div><div class="item-detail">支援の有り・無しを入力。支援ありの時は詳細も入力</div></div></div>
+    </div>
+
+    <!-- 日勤 -->
+    <div class="card">
+      <div class="shift-header"><span style="font-size:18px;">☀️</span><span class="shift-badge badge-nikkin">日勤</span></div>
+      <div class="item-row"><div class="item-icon" style="background:#e3f2fd;">🌡️</div><div><div class="item-name">体調記録</div><div class="item-detail">体調記録に異常なし・ありを入力。異常ありの時は詳細も入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#e3f2fd;">📝</div><div><div class="item-name">利用者の様子</div><div class="item-detail">利用者の様子を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#e3f2fd;">🏥</div><div><div class="item-name">受診帯同記録</div><div class="item-detail">支援の有り・無しを入力。支援ありの時は詳細も入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#e3f2fd;">💴</div><div><div class="item-name">金銭支援記録</div><div class="item-detail">支援の有り・無しを入力。支援ありの時は詳細も入力</div></div></div>
+    </div>
+
+    <!-- 遅番 -->
+    <div class="card">
+      <div class="shift-header"><span style="font-size:18px;">🌇</span><span class="shift-badge badge-osaban">遅番</span></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">💊</div><div><div class="item-name">服薬支援</div><div class="item-detail">夕の服薬を入力。寝る前は支援があった場合に入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">🍱</div><div><div class="item-name">食事提供記録</div><div class="item-detail">夕食を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">🛁</div><div><div class="item-name">入浴・洗濯・掃除支援</div><div class="item-detail">入浴・洗濯の支援内容を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">🌡️</div><div><div class="item-name">体調記録</div><div class="item-detail">夕方〜夜の体調を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">📝</div><div><div class="item-name">利用者の様子</div><div class="item-detail">利用者の様子を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#fce4ec;">💴</div><div><div class="item-name">金銭支援記録</div><div class="item-detail">支援の有り・無しを入力。支援ありの時は詳細も入力</div></div></div>
+    </div>
+
+    <!-- 夜勤 -->
+    <div class="card">
+      <div class="shift-header"><span style="font-size:18px;">🌙</span><span class="shift-badge badge-yakin">夜勤</span></div>
+      <div class="item-row"><div class="item-icon" style="background:#ede7f6;">💊</div><div><div class="item-name">服薬支援</div><div class="item-detail">寝る前の服薬を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#ede7f6;">🌡️</div><div><div class="item-name">体調記録</div><div class="item-detail">夜間の体調を入力</div></div></div>
+      <div class="item-row"><div class="item-icon" style="background:#ede7f6;">📝</div><div><div class="item-name">利用者の様子</div><div class="item-detail">利用者の様子を入力</div></div></div>
+      <div class="tip-purple">💡 夜勤は項目が少なめです。巡回後に忘れず入力しましょう。</div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-icon">📣</div>
+      <div>
+        <div class="alert-title">報連相シートを忘れずに！</div>
+        <div class="alert-body">報連相シートは別のシステムで入力します。業務日誌・個別支援記録の入力が終わったら、必ず報連相シートへの入力も行ってください。</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
